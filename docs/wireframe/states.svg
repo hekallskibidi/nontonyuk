@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 500" width="1180" height="500" font-family="Inter,Segoe UI,Arial,sans-serif">
+<defs><linearGradient id="sk" x1="0" x2="1"><stop offset="0" stop-color="#201F2A"/><stop offset="0.5" stop-color="#292735"/><stop offset="1" stop-color="#201F2A"/></linearGradient></defs>
+<rect width="1180" height="500" fill="#0B0B10"/>
+<text x="20" y="30" font-size="15" font-weight="800" fill="#F7F5FA">NontonYuk — UI state variants (Neon Rush Full Dark)</text>
+<g font-size="11" font-weight="700" fill="#F7F5FA"><text x="20" y="62">1. Loading (skeleton)</text><text x="252" y="62">2. Error + retry</text><text x="484" y="62">3. Empty search</text><text x="716" y="62">4. Empty watchlist</text><text x="948" y="62">5. Missing poster</text></g>
+<g fill="#121218" stroke="#383543"><rect x="20" y="74" width="212" height="360" rx="18"/><rect x="252" y="74" width="212" height="360" rx="18"/><rect x="484" y="74" width="212" height="360" rx="18"/><rect x="716" y="74" width="212" height="360" rx="18"/><rect x="948" y="74" width="212" height="360" rx="18"/></g>
+<g fill="url(#sk)"><rect x="36" y="92" width="120" height="16" rx="6"/><rect x="36" y="116" width="80" height="12" rx="6"/><rect x="36" y="146" width="180" height="70" rx="12"/><rect x="36" y="230" width="56" height="84" rx="8"/><rect x="100" y="230" width="56" height="84" rx="8"/><rect x="164" y="230" width="52" height="84" rx="8"/><rect x="36" y="324" width="56" height="8" rx="4"/><rect x="100" y="324" width="56" height="8" rx="4"/><rect x="164" y="324" width="52" height="8" rx="4"/><rect x="36" y="342" width="40" height="8" rx="4"/><rect x="100" y="342" width="40" height="8" rx="4"/><rect x="164" y="342" width="36" height="8" rx="4"/></g>
+<text x="126" y="404" font-size="9" fill="#898494" text-anchor="middle">Dimensi skeleton = komponen final</text>
+<circle cx="358" cy="170" r="26" fill="none" stroke="#FF6B75" stroke-width="2"/><path d="M358 156V174" stroke="#FF6B75" stroke-width="2" fill="none"/><circle cx="358" cy="182" r="2" fill="#FF6B75"/>
+<g text-anchor="middle"><text x="358" y="228" font-size="12" font-weight="700" fill="#F7F5FA">Koneksi internet bermasalah.</text><text x="358" y="248" font-size="10" fill="#B9B5C5">Periksa jaringanmu, lalu coba lagi.</text></g>
+<rect x="298" y="272" width="120" height="40" rx="14" fill="#FF4D6D"/><text x="358" y="297" font-size="12" font-weight="700" fill="#121218" text-anchor="middle">Coba lagi</text>
+<text x="358" y="404" font-size="9" fill="#898494" text-anchor="middle">Pesan Indonesia + aksi pemulihan</text>
+<circle cx="584" cy="164" r="16" fill="none" stroke="#898494" stroke-width="2"/><path d="M596 176L608 188" stroke="#898494" stroke-width="2" fill="none"/>
+<g text-anchor="middle"><text x="590" y="228" font-size="12" font-weight="700" fill="#F7F5FA">Tidak ada hasil untuk 'xyz'</text><text x="590" y="248" font-size="10" fill="#B9B5C5">Coba kata kunci lain atau hapus filter.</text></g>
+<rect x="530" y="272" width="120" height="40" rx="14" fill="#292735" stroke="#383543"/><text x="590" y="297" font-size="12" font-weight="600" fill="#F7F5FA" text-anchor="middle">Hapus filter</text>
+<text x="590" y="404" font-size="9" fill="#898494" text-anchor="middle">Query + genre direset bersama</text>
+<path d="M810 148H834V182L822 173 810 182Z" fill="none" stroke="#7C5CFF" stroke-width="2"/>
+<g text-anchor="middle"><text x="822" y="228" font-size="12" font-weight="700" fill="#F7F5FA">Watchlist masih kosong</text><text x="822" y="248" font-size="10" fill="#B9B5C5">Simpan serial dari Home untuk melacak.</text></g>
+<rect x="762" y="272" width="120" height="40" rx="14" fill="#FF4D6D"/><text x="822" y="297" font-size="12" font-weight="700" fill="#121218" text-anchor="middle">Jelajahi serial</text>
+<text x="822" y="404" font-size="9" fill="#898494" text-anchor="middle">Aksi kembali ke tab Home</text>
+<rect x="998" y="96" width="112" height="168" rx="12" fill="#181720" stroke="#383543"/>
+<rect x="1036" y="150" width="36" height="36" rx="10" fill="#292735" stroke="#383543"/><path d="M1048 160L1062 168 1048 176Z" fill="#7C5CFF"/>
+<text x="1054" y="212" font-size="10" font-weight="700" fill="#898494" text-anchor="middle">NontonYuk</text>
+<g text-anchor="middle"><text x="1054" y="292" font-size="11" font-weight="600" fill="#F7F5FA">Judul serial</text><text x="1054" y="312" font-size="10" fill="#D6FF00">Belum ada rating</text><text x="1054" y="330" font-size="9.5" fill="#898494">Ringkasan belum tersedia.</text></g>
+<text x="1054" y="404" font-size="9" fill="#898494" text-anchor="middle">Rasio 2:3 tetap terkunci</text>
+<g font-size="10" fill="#B9B5C5"><text x="20" y="462">Token: background #121218 • surface #201F2A • raised #292735 • border #383543 • teks #F7F5FA / #B9B5C5 / #898494</text><text x="20" y="480">Aksen: HotPink #FF4D6D (aksi) • Lime #D6FF00 (rating/terpilih) • Purple #7C5CFF (sekunder) • Error #FF6B75. Tombol solid, tanpa gradient.</text></g>
+</svg>

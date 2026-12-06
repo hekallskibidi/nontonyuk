@@ -1,0 +1,31 @@
+# Flutter/Dart
+.dart_tool/
+.packages
+.pub-cache/
+.pub/
+build/
+.flutter-plugins
+.flutter-plugins-dependencies
+coverage/
+
+# IDE / OS
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
+
+# Local Android config / signing secrets
+android/local.properties
+android/key.properties
+android/app/*.jks
+android/app/*.keystore
+*.keystore
+*.jks
+
+# Firebase private credentials
+serviceAccount*.json
+*-firebase-adminsdk-*.json
+.env
+.env.*
+!.env.example

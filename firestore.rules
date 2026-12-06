@@ -1,0 +1,59 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isOwner(uid) {
+      return request.auth != null && request.auth.uid == uid;
+    }
+
+    function schemaFields() {
+      return ['showId','name','imageUrl','genres','summary','premiered',
+              'rating','status','note','createdAt','updatedAt'];
+    }
+
+    // Klien WAJIB menulis seluruh 11 field; metadata kosong = null eksplisit.
+    function exactSchema() {
+      return request.resource.data.keys().hasAll(schemaFields())
+          && request.resource.data.keys().hasOnly(schemaFields());
+    }
+
+    function validTypes() {
+      let d = request.resource.data;
+      return d.showId is string && d.showId.size() >= 1 && d.showId.size() <= 20
+          && d.name is string && d.name.size() >= 1 && d.name.size() <= 300
+          && d.genres is list && d.genres.size() <= 30
+          && d.status is string && d.status in ['to_watch','watching','completed']
+          && d.note is string && d.note.size() <= 2000
+          && (d.imageUrl == null || (d.imageUrl is string && d.imageUrl.size() <= 2048))
+          && (d.summary == null || (d.summary is string && d.summary.size() <= 20000))
+          && (d.premiered == null || (d.premiered is string && d.premiered.size() <= 32))
+          && (d.rating == null || (d.rating is number && d.rating >= 0 && d.rating <= 10))
+          && d.createdAt is timestamp
+          && d.updatedAt is timestamp;
+    }
+
+    match /users/{uid}/watchlist/{showDocId} {
+      allow read:   if isOwner(uid);
+      allow delete: if isOwner(uid);
+
+      allow create: if isOwner(uid)
+                    && exactSchema()
+                    && validTypes()
+                    && request.resource.data.showId == showDocId
+                    && request.resource.data.createdAt == request.time
+                    && request.resource.data.updatedAt == request.time;
+
+      allow update: if isOwner(uid)
+                    && exactSchema()
+                    && validTypes()
+                    && request.resource.data.showId == showDocId
+                    && request.resource.data.showId == resource.data.showId
+                    && request.resource.data.createdAt == resource.data.createdAt
+                    && request.resource.data.updatedAt == request.time;
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

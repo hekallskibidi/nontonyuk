@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 900" width="380" height="900" font-family="Inter,Segoe UI,Arial,sans-serif">
+<rect width="380" height="900" fill="#0B0B10"/>
+<rect x="10" y="10" width="360" height="780" rx="26" fill="#121218" stroke="#383543"/>
+<text x="30" y="38" font-size="10" fill="#898494">21.00</text>
+<g fill="none" stroke="#898494"><rect x="316" y="28" width="16" height="8" rx="2"/><rect x="336" y="28" width="14" height="8" rx="2"/></g>
+<path d="M40 58 30 66 40 74" fill="none" stroke="#F7F5FA" stroke-width="2"/>
+<text x="190" y="98" font-size="20" font-weight="800" fill="#F7F5FA" text-anchor="middle">Buat akun baru</text>
+<text x="190" y="120" font-size="11" fill="#B9B5C5" text-anchor="middle">Simpan serial dan catatanmu.</text>
+<g font-size="10" fill="#898494"><text x="30" y="162">Email</text><text x="30" y="242">Password</text><text x="30" y="322">Konfirmasi password</text></g>
+<g fill="#201F2A" stroke="#383543"><rect x="30" y="168" width="320" height="44" rx="10"/><rect x="30" y="248" width="320" height="44" rx="10"/><rect x="30" y="328" width="320" height="44" rx="10"/></g>
+<g font-size="11" fill="#898494"><text x="42" y="195">name@email.com</text><text x="42" y="275">••••••••••</text><text x="42" y="355">••••••••••</text></g>
+<g fill="none" stroke="#898494"><ellipse cx="328" cy="270" rx="8" ry="5"/><ellipse cx="328" cy="350" rx="8" ry="5"/></g>
+<g fill="#898494"><circle cx="328" cy="270" r="2"/><circle cx="328" cy="350" r="2"/></g>
+<rect x="30" y="406" width="320" height="50" rx="14" fill="#FF4D6D"/>
+<text x="190" y="437" font-size="13" font-weight="700" fill="#121218" text-anchor="middle">Buat Akun</text>
+<text x="190" y="492" font-size="11" text-anchor="middle"><tspan fill="#898494">Sudah punya akun? </tspan><tspan fill="#FF4D6D" font-weight="600">Masuk</tspan></text>
+<text x="30" y="530" font-size="9.5" fill="#FF6B75">Contoh error inline: "Konfirmasi password tidak sama."</text>
+<g fill="#7C5CFF"><circle cx="356" cy="162" r="8"/><circle cx="356" cy="322" r="8"/><circle cx="356" cy="406" r="8"/><circle cx="316" cy="488" r="8"/></g>
+<g fill="#FFFFFF" font-size="9" font-weight="700" text-anchor="middle"><text x="356" y="165">1</text><text x="356" y="325">2</text><text x="356" y="409">3</text><text x="316" y="491">4</text></g>
+<text x="30" y="818" font-size="10" font-weight="700" fill="#F7F5FA">Register — /register • v2.3.2</text>
+<g font-size="9.5" fill="#B9B5C5"><text x="30" y="838">1. Email valid; password minimal 6 karakter.</text><text x="30" y="853">2. Konfirmasi wajib sama; error inline per kolom (warna + teks).</text><text x="30" y="868">3. Firebase create; email duplikat ditangani; loading disable tombol.</text><text x="30" y="883">4. Sukses: completeAuth sama dengan Login (intent dipertahankan).</text></g>
+</svg>

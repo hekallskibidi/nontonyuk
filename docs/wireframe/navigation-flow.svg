@@ -1,0 +1,157 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 1080" width="1180" height="1080" font-family="Inter,Segoe UI,Arial,sans-serif">
+<rect width="1180" height="1080" fill="#0B0B10"/>
+<text x="40" y="40" font-size="16" font-weight="800" fill="#F7F5FA">NontonYuk — Alur Navigasi &amp; Autentikasi (v2.3.2)</text>
+<text x="40" y="62" font-size="10" fill="#B9B5C5">Baris 4 = guard INTERNAL (requireAuth). Baris 5–6 = ROUTE nyata melewati AuthMiddleware (GetMiddleware).</text>
+
+<circle cx="52" cy="118" r="14" fill="#292735" stroke="#383543"/><text x="52" y="123" font-size="12" font-weight="700" fill="#F7F5FA" text-anchor="middle">1</text>
+<rect x="86" y="90" width="170" height="56" rx="14" fill="#201F2A" stroke="#383543"/>
+<text x="171" y="114" font-size="12" font-weight="600" fill="#F7F5FA" text-anchor="middle">App startup</text>
+<text x="171" y="132" font-size="9" fill="#898494" text-anchor="middle">cek sesi Firebase</text>
+<path d="M262 118H298" stroke="#F7F5FA" stroke-width="2" fill="none"/><path d="M308 118L298 113 298 123Z" fill="#F7F5FA"/>
+<text x="284" y="106" font-size="8.5" fill="#898494" text-anchor="middle">guest</text>
+<rect x="312" y="90" width="250" height="56" rx="14" fill="#201F2A" stroke="#383543"/>
+<text x="437" y="114" font-size="12" font-weight="600" fill="#F7F5FA" text-anchor="middle">Home — guest</text>
+<text x="437" y="132" font-size="9" fill="#898494" text-anchor="middle">katalog publik, tanpa login</text>
+<text x="86" y="166" font-size="9.5" fill="#898494">Startup selalu membuka Home. Tanpa sesi = guest; katalog, pencarian, dan Detail tetap dapat diakses.</text>
+
+<circle cx="52" cy="238" r="14" fill="#292735" stroke="#383543"/><text x="52" y="243" font-size="12" font-weight="700" fill="#F7F5FA" text-anchor="middle">2</text>
+<rect x="86" y="210" width="160" height="56" rx="14" fill="#201F2A" stroke="#383543"/>
+<text x="166" y="244" font-size="12" font-weight="600" fill="#F7F5FA" text-anchor="middle">Home (guest)</text>
+<path d="M252 238H288" stroke="#FF4D6D" stroke-width="2" fill="none"/><path d="M298 238L288 233 288 243Z" fill="#FF4D6D"/>
+<text x="274" y="226" font-size="8.5" fill="#898494" text-anchor="middle">Masuk</text>
+<rect x="302" y="210" width="140" height="56" rx="14" fill="#201F2A" stroke="#383543"/>
+<text x="372" y="244" font-size="12" font-weight="600" fill="#F7F5FA" text-anchor="middle">Login</text>
+<path d="M448 238H484" stroke="#FF4D6D" stroke-width="2" fill="none"/><path d="M494 238L484 233 484 243Z" fill="#FF4D6D"/>
+<text x="470" y="226" font-size="8.5" fill="#898494" text-anchor="middle">Daftar</text>
+<rect x="498" y="210" width="150" height="56" rx="14" fill="#201F2A" stroke="#383543"/>
+<text x="573" y="244" font-size="12" font-weight="600" fill="#F7F5FA" text-anchor="middle">Register</text>
+<path d="M573 266V288H372V276" stroke="#F7F5FA" stroke-width="2" fill="none"/><path d="M372 266L367 276 377 276Z" fill="#F7F5FA"/>
+<text x="472" y="302" font-size="8.5" fill="#898494" text-anchor="middle">Masuk / back</text>
+<text x="700" y="238" font-size="9.5" fill="#898494">Login dan Register saling terhubung; keduanya menutup layer auth</text>
+<text x="700" y="254" font-size="9.5" fill="#898494">lewat completeAuth lalu menjalankan intent tertunda.</text>
+
+<circle cx="52" cy="358" r="14" fill="#292735" stroke="#383543"/><text x="52" y="363" font-size="12" font-weight="700" fill="#F7F5FA" text-anchor="middle">3</text>
+<rect x="86" y="330" width="150" height="56" rx="14" fill="#201F2A" stroke="#383543"/>
+<text x="161" y="364" font-size="12" font-weight="600" fill="#F7F5FA" text-anchor="middle">Home (guest)</text>
+<path d="M242 358H278" stroke="#F7F5FA" stroke-width="2" fill="none"/><path d="M288 358L278 353 278 363Z" fill="#F7F5FA"/>
+<text x="264" y="346" font-size="8.5" fill="#898494" text-anchor="middle">poster</text>
+<rect x="292" y="330" width="130" height="56" rx="14" fill="#201F2A" stroke="#383543"/>
+<text x="357" y="364" font-size="12" font-weight="600" fill="#F7F5FA" text-anchor="middle">Detail</text>
+<path d="M428 358H464" stroke="#FF4D6D" stroke-width="2" fill="none"/><path d="M474 358L464 353 464 363Z" fill="#FF4D6D"/>
+<text x="450" y="346" font-size="8.5" fill="#898494" text-anchor="middle">Simpan</text>
+<rect x="478" y="330" width="150" height="56" rx="14" fill="#201F2A" stroke="#FF4D6D"/>
+<text x="553" y="354" font-size="12" font-weight="600" fill="#F7F5FA" text-anchor="middle">Guard: Simpan</text>
+<text x="553" y="372" font-size="9" fill="#898494" text-anchor="middle">requireAuth</text>
+<path d="M634 358H670" stroke="#FF4D6D" stroke-width="2" fill="none"/><path d="M680 358L670 353 670 363Z" fill="#FF4D6D"/>
+<text x="656" y="346" font-size="8.5" fill="#898494" text-anchor="middle">guest</text>
+<rect x="684" y="330" width="120" height="56" rx="14" fill="#201F2A" stroke="#383543"/>
+<text x="744" y="364" font-size="12" font-weight="600" fill="#F7F5FA" text-anchor="middle">Login</text>
+<path d="M810 358H846" stroke="#D6FF00" stroke-width="2" fill="none"/><path d="M856 358L846 353 846 363Z" fill="#D6FF00"/>
+<text x="832" y="346" font-size="8.5" fill="#898494" text-anchor="middle">intent</text>
+<rect x="860" y="330" width="170" height="56" rx="14" fill="#201F2A" stroke="#D6FF00"/>
+<text x="945" y="354" font-size="12" font-weight="600" fill="#F7F5FA" text-anchor="middle">Detail (kembali)</text>
+<text x="945" y="372" font-size="9" fill="#898494" text-anchor="middle">state utuh</text>
+<text x="86" y="406" font-size="9.5" fill="#898494">INTERNAL: tombol Simpan memakai AuthService.requireAuth — bukan GetMiddleware. Setelah login, kembali ke Detail yang sama.</text>
+
+<circle cx="52" cy="478" r="14" fill="#292735" stroke="#383543"/><text x="52" y="483" font-size="12" font-weight="700" fill="#F7F5FA" text-anchor="middle">4</text>
+<rect x="86" y="450" width="150" height="56" rx="14" fill="#201F2A" stroke="#383543"/>
+<text x="161" y="484" font-size="12" font-weight="600" fill="#F7F5FA" text-anchor="middle">Home (guest)</text>
+<path d="M242 478H278" stroke="#FF4D6D" stroke-width="2" fill="none"/><path d="M288 478L278 473 278 483Z" fill="#FF4D6D"/>
+<text x="264" y="466" font-size="8.5" fill="#898494" text-anchor="middle">tap tab</text>
+<rect x="292" y="450" width="180" height="56" rx="14" fill="#201F2A" stroke="#FF4D6D"/>
+<text x="382" y="474" font-size="12" font-weight="600" fill="#F7F5FA" text-anchor="middle">Guard: tab Watchlist</text>
+<text x="382" y="492" font-size="9" fill="#898494" text-anchor="middle">requireAuth (internal)</text>
+<path d="M478 478H514" stroke="#FF4D6D" stroke-width="2" fill="none"/><path d="M524 478L514 473 514 483Z" fill="#FF4D6D"/>
+<text x="500" y="466" font-size="8.5" fill="#898494" text-anchor="middle">guest</text>
+<rect x="528" y="450" width="120" height="56" rx="14" fill="#201F2A" stroke="#383543"/>
+<text x="588" y="484" font-size="12" font-weight="600" fill="#F7F5FA" text-anchor="middle">Login</text>
+<path d="M654 478H690" stroke="#D6FF00" stroke-width="2" fill="none"/><path d="M700 478L690 473 690 483Z" fill="#D6FF00"/>
+<text x="676" y="466" font-size="8.5" fill="#898494" text-anchor="middle">intent</text>
+<rect x="704" y="450" width="190" height="56" rx="14" fill="#201F2A" stroke="#D6FF00"/>
+<text x="799" y="474" font-size="12" font-weight="600" fill="#F7F5FA" text-anchor="middle">Watchlist (kembali)</text>
+<text x="799" y="492" font-size="9" fill="#898494" text-anchor="middle">shell tab 1</text>
+<text x="86" y="526" font-size="9.5" fill="#898494">INTERNAL: tap tab bukan navigasi route, jadi TIDAK melewati GetMiddleware; TabIntent membuka tab 1 setelah auth sukses.</text>
+
+<circle cx="52" cy="598" r="14" fill="#292735" stroke="#383543"/><text x="52" y="603" font-size="12" font-weight="700" fill="#F7F5FA" text-anchor="middle">5</text>
+<rect x="86" y="570" width="110" height="56" rx="14" fill="#201F2A" stroke="#383543"/>
+<text x="141" y="604" font-size="12" font-weight="600" fill="#F7F5FA" text-anchor="middle">Guest</text>
+<path d="M202 598H238" stroke="#FF4D6D" stroke-width="2" fill="none"/><path d="M248 598L238 593 238 603Z" fill="#FF4D6D"/>
+<text x="224" y="586" font-size="8.5" fill="#898494" text-anchor="middle">route</text>
+<rect x="252" y="570" width="200" height="56" rx="14" fill="#201F2A" stroke="#383543"/>
+<text x="352" y="594" font-size="12" font-weight="600" fill="#F7F5FA" text-anchor="middle">Get.toNamed</text>
+<text x="352" y="612" font-size="9" fill="#898494" text-anchor="middle">'/watchlist'</text>
+<path d="M458 598H494" stroke="#FF4D6D" stroke-width="2" fill="none"/><path d="M504 598L494 593 494 603Z" fill="#FF4D6D"/>
+<text x="480" y="586" font-size="8.5" fill="#898494" text-anchor="middle">guard</text>
+<rect x="508" y="570" width="170" height="56" rx="14" fill="#201F2A" stroke="#FF4D6D"/>
+<text x="593" y="594" font-size="12" font-weight="600" fill="#F7F5FA" text-anchor="middle">AuthMiddleware</text>
+<text x="593" y="612" font-size="9" fill="#898494" text-anchor="middle">GetMiddleware nyata</text>
+<path d="M684 598H720" stroke="#FF4D6D" stroke-width="2" fill="none"/><path d="M730 598L720 593 720 603Z" fill="#FF4D6D"/>
+<text x="706" y="586" font-size="8.5" fill="#898494" text-anchor="middle">guest</text>
+<rect x="734" y="570" width="110" height="56" rx="14" fill="#201F2A" stroke="#383543"/>
+<text x="789" y="604" font-size="12" font-weight="600" fill="#F7F5FA" text-anchor="middle">Login</text>
+<path d="M850 598H886" stroke="#D6FF00" stroke-width="2" fill="none"/><path d="M896 598L886 593 886 603Z" fill="#D6FF00"/>
+<text x="872" y="586" font-size="8.5" fill="#898494" text-anchor="middle">intent</text>
+<rect x="900" y="570" width="180" height="56" rx="14" fill="#201F2A" stroke="#D6FF00"/>
+<text x="990" y="594" font-size="12" font-weight="600" fill="#F7F5FA" text-anchor="middle">Watchlist</text>
+<text x="990" y="612" font-size="9" fill="#898494" text-anchor="middle">shell tab 1 terbuka</text>
+<text x="86" y="646" font-size="9.5" fill="#898494">ROUTE: navigasi bernama ke /watchlist saat guest benar-benar melewati AuthMiddleware sebelum diarahkan ke Login (AT-3).</text>
+
+<circle cx="52" cy="718" r="14" fill="#292735" stroke="#383543"/><text x="52" y="723" font-size="12" font-weight="700" fill="#F7F5FA" text-anchor="middle">6</text>
+<rect x="86" y="690" width="140" height="56" rx="14" fill="#201F2A" stroke="#383543"/>
+<text x="156" y="724" font-size="12" font-weight="600" fill="#F7F5FA" text-anchor="middle">Authenticated</text>
+<path d="M232 718H268" stroke="#F7F5FA" stroke-width="2" fill="none"/><path d="M278 718L268 713 268 723Z" fill="#F7F5FA"/>
+<text x="254" y="706" font-size="8.5" fill="#898494" text-anchor="middle">route</text>
+<rect x="282" y="690" width="205" height="56" rx="14" fill="#201F2A" stroke="#383543"/>
+<text x="384" y="714" font-size="12" font-weight="600" fill="#F7F5FA" text-anchor="middle">Get.offAllNamed</text>
+<text x="384" y="732" font-size="9" fill="#898494" text-anchor="middle">'/watchlist' atau initialRoute</text>
+<path d="M493 718H529" stroke="#F7F5FA" stroke-width="2" fill="none"/><path d="M539 718L529 713 529 723Z" fill="#F7F5FA"/>
+<text x="515" y="706" font-size="8.5" fill="#898494" text-anchor="middle">guard</text>
+<rect x="543" y="690" width="180" height="56" rx="14" fill="#201F2A" stroke="#FF4D6D"/>
+<text x="633" y="714" font-size="12" font-weight="600" fill="#F7F5FA" text-anchor="middle">AuthMiddleware</text>
+<text x="633" y="732" font-size="9" fill="#898494" text-anchor="middle">set RouteIntent → /home</text>
+<path d="M729 718H765" stroke="#D6FF00" stroke-width="2" fill="none"/><path d="M775 718L765 713 765 723Z" fill="#D6FF00"/>
+<text x="751" y="706" font-size="8.5" fill="#898494" text-anchor="middle">redirect</text>
+<rect x="779" y="690" width="130" height="56" rx="14" fill="#201F2A" stroke="#D6FF00"/>
+<text x="844" y="714" font-size="12" font-weight="600" fill="#F7F5FA" text-anchor="middle">/home shell</text>
+<text x="844" y="732" font-size="9" fill="#898494" text-anchor="middle">ShellBinding aktif</text>
+<path d="M915 718H951" stroke="#D6FF00" stroke-width="2" fill="none"/><path d="M961 718L951 713 951 723Z" fill="#D6FF00"/>
+<text x="937" y="706" font-size="8.5" fill="#898494" text-anchor="middle">onReady</text>
+<rect x="965" y="690" width="150" height="56" rx="14" fill="#201F2A" stroke="#D6FF00"/>
+<text x="1040" y="714" font-size="11" font-weight="600" fill="#F7F5FA" text-anchor="middle">consumeIntent</text>
+<text x="1040" y="732" font-size="9" fill="#898494" text-anchor="middle">tab Watchlist</text>
+<text x="86" y="766" font-size="9.5" fill="#898494">ROUTE + SUDAH LOGIN: completeAuth tidak jalan; intent dikonsumsi ShellController.onReady() sehingga tidak berhenti di Home (AT-4).</text>
+
+<circle cx="52" cy="838" r="14" fill="#292735" stroke="#383543"/><text x="52" y="843" font-size="12" font-weight="700" fill="#F7F5FA" text-anchor="middle">7</text>
+<rect x="86" y="810" width="200" height="56" rx="14" fill="#201F2A" stroke="#383543"/>
+<text x="186" y="844" font-size="12" font-weight="600" fill="#F7F5FA" text-anchor="middle">Home (authenticated)</text>
+<path d="M292 838H328" stroke="#F7F5FA" stroke-width="2" fill="none"/><path d="M338 838L328 833 328 843Z" fill="#F7F5FA"/>
+<text x="314" y="826" font-size="8.5" fill="#898494" text-anchor="middle">tap tab</text>
+<rect x="342" y="810" width="210" height="56" rx="14" fill="#201F2A" stroke="#383543"/>
+<text x="447" y="844" font-size="12" font-weight="600" fill="#F7F5FA" text-anchor="middle">Watchlist + Account</text>
+<text x="86" y="886" font-size="9.5" fill="#898494">Pengguna login membuka tab Watchlist langsung tanpa guard.</text>
+<text x="600" y="838" font-size="9.5" fill="#898494">Alias /watchlist dan /account dipanggil dengan Get.offAllNamed</text>
+<text x="600" y="854" font-size="9.5" fill="#898494">atau initialRoute agar shell tidak menumpuk.</text>
+
+<circle cx="52" cy="958" r="14" fill="#292735" stroke="#383543"/><text x="52" y="963" font-size="12" font-weight="700" fill="#F7F5FA" text-anchor="middle">8</text>
+<rect x="86" y="930" width="200" height="56" rx="14" fill="#201F2A" stroke="#383543"/>
+<text x="186" y="964" font-size="12" font-weight="600" fill="#F7F5FA" text-anchor="middle">Watchlist + Account</text>
+<path d="M292 958H328" stroke="#FF6B75" stroke-width="2" fill="none"/><path d="M338 958L328 953 328 963Z" fill="#FF6B75"/>
+<text x="314" y="946" font-size="8.5" fill="#898494" text-anchor="middle">Keluar</text>
+<rect x="342" y="930" width="170" height="56" rx="14" fill="#201F2A" stroke="#FF6B75"/>
+<text x="427" y="954" font-size="12" font-weight="600" fill="#F7F5FA" text-anchor="middle">Logout</text>
+<text x="427" y="972" font-size="9" fill="#898494" text-anchor="middle">AuthService.signOut</text>
+<path d="M518 958H554" stroke="#FF6B75" stroke-width="2" fill="none"/><path d="M564 958L554 953 554 963Z" fill="#FF6B75"/>
+<text x="540" y="946" font-size="8.5" fill="#898494" text-anchor="middle">clear</text>
+<rect x="568" y="930" width="160" height="56" rx="14" fill="#201F2A" stroke="#383543"/>
+<text x="648" y="964" font-size="12" font-weight="600" fill="#F7F5FA" text-anchor="middle">Home (guest)</text>
+<text x="86" y="1006" font-size="9.5" fill="#898494">Logout membatalkan stream Firestore, mengosongkan statistik, dan mengembalikan shell ke tab Home.</text>
+
+<path d="M86 1040H126" stroke="#F7F5FA" stroke-width="2" fill="none"/><path d="M136 1040L126 1035 126 1045Z" fill="#F7F5FA"/>
+<text x="146" y="1044" font-size="10" fill="#B9B5C5">navigasi publik</text>
+<path d="M300 1040H340" stroke="#FF4D6D" stroke-width="2" fill="none"/><path d="M350 1040L340 1035 340 1045Z" fill="#FF4D6D"/>
+<text x="360" y="1044" font-size="10" fill="#B9B5C5">menuju guard / auth</text>
+<path d="M530 1040H570" stroke="#D6FF00" stroke-width="2" fill="none"/><path d="M580 1040L570 1035 570 1045Z" fill="#D6FF00"/>
+<text x="590" y="1044" font-size="10" fill="#B9B5C5">terapkan intent ke tujuan</text>
+<path d="M790 1040H830" stroke="#FF6B75" stroke-width="2" fill="none"/><path d="M840 1040L830 1035 830 1045Z" fill="#FF6B75"/>
+<text x="850" y="1044" font-size="10" fill="#B9B5C5">logout</text>
+</svg>

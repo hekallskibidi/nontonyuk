@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 900" width="380" height="900" font-family="Inter,Segoe UI,Arial,sans-serif">
+<rect width="380" height="900" fill="#0B0B10"/>
+<rect x="10" y="10" width="360" height="780" rx="26" fill="#121218" stroke="#383543"/>
+<text x="30" y="38" font-size="10" fill="#898494">21.00</text>
+<g fill="none" stroke="#898494"><rect x="316" y="28" width="16" height="8" rx="2"/><rect x="336" y="28" width="14" height="8" rx="2"/></g>
+<path d="M40 54 30 62 40 70" fill="none" stroke="#F7F5FA" stroke-width="2"/>
+<circle cx="336" cy="62" r="1.8" fill="#F7F5FA"/><circle cx="344" cy="62" r="1.8" fill="#F7F5FA"/><circle cx="352" cy="62" r="1.8" fill="#F7F5FA"/>
+<rect x="30" y="76" width="140" height="210" rx="12" fill="#181720" stroke="#383543" stroke-dasharray="4 3"/>
+<path d="M30 76 170 286M170 76 30 286" stroke="#383543" fill="none"/>
+<text x="100" y="185" font-size="9" fill="#898494" text-anchor="middle">POSTER 2:3</text>
+<text x="186" y="102" font-size="19" font-weight="800" fill="#F7F5FA">Judul Serial</text>
+<text x="186" y="128" font-size="10" fill="#B9B5C5">2024 • Drama, Misteri</text>
+<rect x="186" y="142" width="74" height="24" rx="12" fill="#292735" stroke="#383543"/>
+<text x="223" y="158" font-size="10" fill="#B9B5C5" text-anchor="middle">Running</text>
+<text x="186" y="196" font-size="13" font-weight="600" fill="#D6FF00">★ 8.7</text>
+<text x="186" y="214" font-size="8.5" fill="#898494">(hanya jika rating.average ada)</text>
+<text x="186" y="246" font-size="10" fill="#B9B5C5">Jaringan: CBS</text>
+<text x="186" y="262" font-size="8.5" fill="#898494">(fallback bila null)</text>
+<text x="30" y="316" font-size="13" font-weight="700" fill="#F7F5FA">Sinopsis</text>
+<text x="30" y="334" font-size="10" fill="#B9B5C5">Ringkasan API, HTML disanitasi menjadi teks aman dan mudah dibaca.</text>
+<text x="30" y="350" font-size="10" fill="#898494">Jika summary null: "Ringkasan belum tersedia."</text>
+<rect x="30" y="376" width="320" height="50" rx="14" fill="#FF4D6D"/>
+<text x="190" y="407" font-size="13" font-weight="700" fill="#121218" text-anchor="middle">+ Tambahkan ke Watchlist</text>
+<g font-size="12" text-anchor="middle"><text x="62" y="456" fill="#898494">Overview</text><text x="141" y="456" fill="#F7F5FA" font-weight="700">Episodes</text><text x="205" y="456" fill="#898494">Info</text></g>
+<path d="M112 464H170" stroke="#FF4D6D" stroke-width="2" fill="none"/>
+<g fill="#201F2A" stroke="#383543"><rect x="30" y="478" width="320" height="52" rx="12"/><rect x="30" y="540" width="320" height="52" rx="12"/><rect x="30" y="602" width="320" height="52" rx="12"/></g>
+<g font-size="11" font-weight="600" fill="#F7F5FA"><text x="44" y="500">S1 E1 • Judul episode</text><text x="44" y="562">S1 E2 • Judul episode lain</text><text x="44" y="624">S1 E3 • Judul episode ketiga</text></g>
+<g font-size="9.5" fill="#898494"><text x="44" y="518">2024-01-01 • 45 mnt</text><text x="44" y="580">2024-01-08 • 42 mnt</text><text x="44" y="642">2024-01-15 • 44 mnt</text></g>
+<text x="30" y="686" font-size="9.5" fill="#898494">Sudah tersimpan → CTA "Tersimpan" membuka sheet status &amp; catatan.</text>
+<g fill="#7C5CFF"><circle cx="176" cy="84" r="8"/><circle cx="356" cy="196" r="8"/><circle cx="356" cy="380" r="8"/><circle cx="356" cy="482" r="8"/></g>
+<g fill="#FFFFFF" font-size="9" font-weight="700" text-anchor="middle"><text x="176" y="87">1</text><text x="356" y="199">2</text><text x="356" y="383">3</text><text x="356" y="485">4</text></g>
+<text x="30" y="818" font-size="10" font-weight="700" fill="#F7F5FA">Detail — /detail (Get.toNamed, arguments id/model) • v2.3.2</text>
+<g font-size="9.5" fill="#B9B5C5"><text x="30" y="838">1. AspectRatio 2/3 + BoxFit.cover + fallback branded. Tanpa backdrop v2.</text><text x="30" y="853">2. GET /shows/{id}; fallback null: rating, tahun, runtime, network, summary.</text><text x="30" y="868">3. Guard aksi: AuthService.requireAuth (BUKAN middleware route).</text><text x="30" y="883">4. GET /shows/{id}/episodes. Bukan pemutar video; tanpa bottom nav.</text></g>
+</svg>
