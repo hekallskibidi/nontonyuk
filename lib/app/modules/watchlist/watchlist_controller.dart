@@ -74,30 +74,31 @@ class WatchlistController extends GetxController {
     }
   }
 
-  Future<void> editNote(WatchlistItem item) async {
-    final c = TextEditingController(text: item.note);
-    final result = await Get.defaultDialog<String>(
-      title: 'Catatan pribadi',
-      titleStyle: const TextStyle(color: AppColors.textPrimary, fontSize: 16),
-      backgroundColor: AppColors.backgroundElevated,
-      content: TextField(
-        controller: c, maxLength: 2000, maxLines: 5, autofocus: true,
-        style: const TextStyle(color: AppColors.textPrimary),
-      ),
-      textConfirm: 'Simpan', textCancel: 'Batal',
-      confirmTextColor: AppColors.background, buttonColor: AppColors.hotPink,
-      cancelTextColor: AppColors.textSecondary,
-      onConfirm: () => Get.back(result: c.text),
+  
+Future<void> editNote(WatchlistItem item) async {
+  final result = await Get.dialog<String>(
+    _NoteEditorDialog(initialNote: item.note),
+    barrierDismissible: false,
+  );
+
+  final uid = auth.uid;
+  if (result == null || uid == null) return;
+
+  try {
+    await repo.note(uid, item.showId, result);
+    Get.snackbar(
+      'Berhasil',
+      'Catatan berhasil disimpan.',
+      snackPosition: SnackPosition.BOTTOM,
     );
-    c.dispose();
-    final uid = auth.uid;
-    if (result == null || uid == null) return;
-    try {
-      await repo.note(uid, item.showId, result);
-    } on Failure catch (f) {
-      Get.snackbar('Gagal menyimpan catatan', f.message, snackPosition: SnackPosition.BOTTOM);
-    }
+  } on Failure catch (f) {
+    Get.snackbar(
+      'Gagal menyimpan catatan',
+      f.message,
+      snackPosition: SnackPosition.BOTTOM,
+    );
   }
+}
 
   Future<void> confirmDelete(WatchlistItem item) async {
     final ok = await Get.defaultDialog<bool>(
@@ -148,3 +149,73 @@ class WatchlistController extends GetxController {
     super.onClose();
   }
 }
+
+
+
+
+class _NoteEditorDialog extends StatefulWidget {
+  final String initialNote;
+
+  const _NoteEditorDialog({required this.initialNote});
+
+  @override
+  State<_NoteEditorDialog> createState() => _NoteEditorDialogState();
+}
+
+class _NoteEditorDialogState extends State<_NoteEditorDialog> {
+  late final TextEditingController _controller;
+
+  @override
+  void initState() {
+    super.initState();
+    _controller = TextEditingController(text: widget.initialNote);
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return AlertDialog(
+      backgroundColor: AppColors.backgroundElevated,
+      title: const Text(
+        'Catatan pribadi',
+        style: TextStyle(
+          color: AppColors.textPrimary,
+          fontSize: 16,
+        ),
+      ),
+      content: TextField(
+        controller: _controller,
+        maxLength: 2000,
+        maxLines: 5,
+        autofocus: true,
+        style: const TextStyle(color: AppColors.textPrimary),
+        decoration: const InputDecoration(
+          hintText: 'Tulis catatanmu...',
+        ),
+      ),
+      actions: [
+        TextButton(
+          onPressed: () => Get.back(),
+          child: const Text(
+            'Batal',
+            style: TextStyle(color: AppColors.textSecondary),
+          ),
+        ),
+        ElevatedButton(
+          onPressed: () => Get.back(result: _controller.text),
+          style: ElevatedButton.styleFrom(
+            backgroundColor: AppColors.hotPink,
+            foregroundColor: AppColors.background,
+          ),
+          child: const Text('Simpan'),
+        ),
+      ],
+    );
+  }
+}
+
