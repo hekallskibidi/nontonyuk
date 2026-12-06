@@ -29,3 +29,9 @@ serviceAccount*.json
 .env
 .env.*
 !.env.example
+
+node_modules/
+
+# Local emulator logs
+*-debug.log
+firebase-debug.log

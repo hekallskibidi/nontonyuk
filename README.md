@@ -1,110 +1,99 @@
 # NontonYuk
 
-Flutter TV-series discovery and personal watchlist app. Uses TVMaze for public catalog, search, show details and episodes; Firebase Authentication and Cloud Firestore for private user watchlists.
+NontonYuk adalah aplikasi Flutter untuk menemukan serial TV dan mengelola watchlist pribadi. Aplikasi mengambil katalog dan informasi serial dari TVMaze; aplikasi ini **bukan layanan streaming**.
 
-## Current implementation
+## Fitur yang tersedia
 
-- Public Home catalog from TVMaze, search with debounce/cancellation, and client-side genre filter.
-- Detail screen with sanitized synopsis and episode list.
-- Firebase email/password authentication.
-- User-scoped Firestore watchlist: add, read in real time, update status/note, and delete.
-- Two-tab shell (Home and Watchlist), with Account information embedded in Watchlist.
-- Neon Rush Full Dark visual system.
+- Katalog serial TV dari TVMaze.
+- Pencarian dengan debounce dan pembatalan request sebelumnya.
+- Filter genre di sisi aplikasi.
+- Halaman detail serial, sinopsis yang disanitasi, dan daftar episode.
+- Registrasi dan login menggunakan Firebase Authentication (email/password).
+- Watchlist pribadi per akun menggunakan Cloud Firestore: tambah, baca secara realtime, ubah status/catatan, dan hapus.
+- Proteksi akses halaman berdasarkan status autentikasi.
+- Antarmuka dark bertema Neon Rush.
 
-Dark/Light preference persistence and Hive CE offline caching are not implemented in this source package; they remain optional follow-up work and are intentionally not included as unused dependencies.
+**Batasan implementasi:** Hive CE/offline caching dan pilihan tema Dark/Light belum diimplementasikan. NontonYuk berfokus pada discovery serial dan pencatatan watchlist, bukan pemutaran video.
 
-## Requirements
+## Teknologi
 
-Install Flutter SDK, Android SDK/Android Studio command-line tools, Git, Python 3, and Firebase CLI. Verify `flutter doctor` before continuing.
+- Flutter dan Dart
+- GetX dengan pola MVVM
+- Dio dan TVMaze API
+- Firebase Authentication
+- Cloud Firestore
+- Firebase Emulator Suite dan `@firebase/rules-unit-testing` untuk pengujian security rules
 
-## 1. Prepare Android platform scaffold
+## Persyaratan
 
-This source archive includes a safe `firebase_options.dart` placeholder so Dart imports resolve during analysis. It intentionally excludes generated Android Gradle files and real Firebase project configuration. The placeholder throws on startup; replace it with your own Firebase configuration before running or building. Run this from PowerShell in the extracted project folder:
+Siapkan Flutter SDK, Android SDK, Java/JDK yang kompatibel dengan Android Gradle Plugin, Git, Python 3, dan Firebase CLI. Node.js/npm diperlukan untuk menjalankan pengujian Firestore.
 
-```powershell
-.\bootstrap.ps1
-```
+Package Android: `com.hekall.nontonyuk_app`  
+Firebase project yang dikonfigurasi: `nontonyuk-b2d51`
 
-The script creates an Android platform scaffold in a temporary directory and copies only the `android/` platform folder into this source project. It sets the application label to `NontonYuk` and adds the INTERNET permission. It does not overwrite `lib/` or `pubspec.yaml`. If `android/` already exists, it leaves it unchanged.
+## Menjalankan aplikasi
 
-## 2. Configure Firebase
-
-1. Create or select a Firebase project in the Firebase Console.
-2. Enable **Authentication → Sign-in method → Email/Password**.
-3. Create a Cloud Firestore database.
-4. Install and authenticate Firebase CLI (`firebase login`).
-5. Install FlutterFire CLI and configure the Android app:
-
-```powershell
-dart pub global activate flutterfire_cli
-flutterfire configure --platforms=android
-```
-
-Select the Firebase project and Android app `com.hekall.nontonyuk_app`. This generates `lib/firebase_options.dart` and platform config. Do not hand-write that generated file.
-
-## 3. Install dependencies and run
+1. Clone repository dan masuk ke folder proyek.
+2. Pastikan Firebase Authentication **Email/Password** aktif dan database Cloud Firestore tersedia pada project yang dikonfigurasi.
+3. Install dependency dan jalankan pemeriksaan:
 
 ```powershell
 flutter pub get
-dart run flutter_launcher_icons
-python tools\verify_app.py
-flutter analyze
-flutter run
-```
-
-`tools/verify_app.py` intentionally fails while `lib/firebase_options.dart` is still the placeholder. `assets/icon/app_icon.png` is the project icon source; `dart run flutter_launcher_icons` generates the Android launcher icon.
-
-## 4. Deploy Firestore security rules
-
-The rules restrict access to each user's own `users/{uid}/watchlist/{showDocId}` documents and validate the 11-field schema. Link the Firebase project once, then deploy:
-
-```powershell
-firebase use --add
-firebase deploy --only firestore:rules
-```
-
-Do not test watchlist writes before deploying the rules; writes will be rejected. Never commit Firebase service-account private keys, signing keys, or passwords. `firebase_options.dart` contains client configuration, not a service-account private key; follow your team's repository policy when deciding whether to commit it.
-
-## 5. Run checks
-
-```powershell
 python tools\verify_app.py
 flutter analyze
 flutter test
 flutter run
 ```
 
-Use the test plan in `docs/testing/test-plan.md` and the acceptance checklist in `docs/planning/acceptance-checklist.md`. This archive has not been run with the Flutter SDK in the packaging environment, so build/test success is not claimed. It includes four unit-test files; these must be executed on a machine with Flutter installed.
+Konfigurasi Android Firebase dan `lib/firebase_options.dart` yang digunakan proyek sudah disertakan. Jangan menggantinya dengan placeholder. Jika memakai Firebase project sendiri, jalankan FlutterFire CLI untuk menghasilkan konfigurasi milik project tersebut dan perbarui konfigurasi Android terkait.
 
-## 6. One-command verification and release (Windows PowerShell)
+## Firestore security rules
 
-After selecting a Firebase project and enabling Email/Password + Firestore, run:
+Rules di `firestore.rules` membatasi akses ke dokumen `users/{uid}/watchlist/{showDocId}` milik pengguna yang sedang login. Rules juga memvalidasi skema, tipe/nilai field, ID dokumen, serta timestamp server.
 
-```powershell
-.\release.ps1 -ConfigureFirebase -DeployFirestoreRules -InstallOnDevice
-```
-
-Omit `-InstallOnDevice` when no Android phone is connected. Omit `-DeployFirestoreRules` if the rules are deployed separately. The script stops at the first failed step. It cannot create your Firebase project or authorize your personal account automatically.
-
-## 7. Build Android APKs
-
-After configuring Firebase and verifying the app on a physical Android device:
+Untuk memilih project Firebase yang sudah dikonfigurasi dan deploy rules (memerlukan akses ke project):
 
 ```powershell
-flutter build apk --release --split-per-abi
+firebase login
+firebase use nontonyuk
+firebase deploy --only firestore:rules
 ```
 
-Output is under `build/app/outputs/flutter-apk/`. Keep signing keys private; a classroom sideload build does not require publishing a private keystore in the repository.
+Jangan pernah commit service-account private key, password, atau signing keystore.
 
-## Source layout
+## Menjalankan pengujian security rules
 
-- `lib/app/core/`: bindings, errors, networking, theme, utilities and reusable widgets.
-- `lib/app/data/`: TVMaze and Firestore models, remote data sources, repositories and auth service.
-- `lib/app/modules/`: shell, auth, Home, Detail and Watchlist screens/controllers.
-- `lib/app/routes/`: GetX routes and authentication middleware.
-- `docs/`: wireframes, architecture, planning and test references.
-- `tools/`: completeness verifier. The application source files are already written in `lib/`. The only intentionally unconfigured file is `lib/firebase_options.dart`; it is a compile-safe placeholder that must be replaced by FlutterFire before app startup or release.
+Pengujian berjalan terhadap Firestore Emulator dengan project demo, bukan database produksi:
 
-## TVMaze attribution
+```powershell
+npm ci --prefix firestore-tests
+firebase emulators:exec --only firestore --project demo-nontonyuk "npm test --prefix firestore-tests"
+```
 
-TV series metadata and images are sourced from [TVmaze](https://www.tvmaze.com/). The app displays an attribution link on Home and in the Watchlist/Account screen. Review TVmaze's current API terms and CC BY-SA obligations before distribution.
+Suite ini menguji akses owner/guest, isolasi antar-akun, operasi CRUD, validasi skema dan nilai, kecocokan ID dokumen, serta integritas timestamp. Lihat [laporan hasil pengujian](docs/testing/RESULTS.md) dan [rencana pengujian](docs/testing/test-plan.md).
+
+## Build APK Android
+
+Script berikut menjalankan pemeriksaan proyek, test Flutter, dan build APK split per ABI:
+
+```powershell
+.\release.ps1
+```
+
+Hasil build berada di `build/app/outputs/flutter-apk/`. APK ARM64 umumnya digunakan untuk sebagian besar perangkat Android modern. Opsi `-DeployFirestoreRules` menjalankan deploy rules; opsi `-InstallOnDevice` memasang APK ARM64 melalui ADB ke perangkat yang terhubung.
+
+Build yang tersedia ditujukan untuk instalasi/demo kelas. Untuk distribusi publik, konfigurasi signing release yang dikelola dengan aman sebelum menerbitkan aplikasi.
+
+## Struktur proyek
+
+- `lib/app/core/`: binding, error, networking, tema, utilitas, dan widget bersama.
+- `lib/app/data/`: model, data source TVMaze/Firestore, repository, dan layanan autentikasi.
+- `lib/app/modules/`: shell, autentikasi, Home, Detail, dan Watchlist.
+- `lib/app/routes/`: definisi route dan authentication middleware.
+- `docs/`: wireframe, arsitektur, perencanaan, dan dokumentasi pengujian.
+- `firestore-tests/`: pengujian Firestore security rules.
+- `tools/`: pemeriksaan kelengkapan source.
+
+## Atribusi
+
+Metadata serial dan gambar diperoleh dari [TVMaze](https://www.tvmaze.com/). Aplikasi menyediakan atribusi ke TVMaze. Periksa ketentuan API dan atribusi TVMaze sebelum distribusi lebih lanjut.
