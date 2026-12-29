@@ -4,7 +4,7 @@ A Flutter app for finding TV series and remembering which ones you meant to watc
 
 ![Home, series detail and watchlist](docs/app.png)
 
-*These pictures show the [browser version](https://haikalpetocendekia.netlify.app/work/nonton-yuk) in my portfolio, rebuilt from this app's code. You can use it there without installing anything.*
+*These pictures show the [browser version](https://hekallskibidi.github.io/portfolio/work/nonton-yuk) in my portfolio, rebuilt from this app's code. You can use it there without installing anything.*
 
 ## What it does
 
