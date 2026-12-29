@@ -1,99 +1,50 @@
-# NontonYuk
+# Nonton Yuk
 
-NontonYuk adalah aplikasi Flutter untuk menemukan serial TV dan mengelola watchlist pribadi. Aplikasi mengambil katalog dan informasi serial dari TVMaze; aplikasi ini **bukan layanan streaming**.
+A Flutter app for finding TV series and remembering which ones you meant to watch. "Nonton yuk" is Indonesian for "let's watch". It does not stream anything.
 
-## Fitur yang tersedia
+![Home, series detail and watchlist](docs/app.png)
 
-- Katalog serial TV dari TVMaze.
-- Pencarian dengan debounce dan pembatalan request sebelumnya.
-- Filter genre di sisi aplikasi.
-- Halaman detail serial, sinopsis yang disanitasi, dan daftar episode.
-- Registrasi dan login menggunakan Firebase Authentication (email/password).
-- Watchlist pribadi per akun menggunakan Cloud Firestore: tambah, baca secara realtime, ubah status/catatan, dan hapus.
-- Proteksi akses halaman berdasarkan status autentikasi.
-- Antarmuka dark bertema Neon Rush.
+*These pictures show the [browser version](https://haikalpetocendekia.netlify.app/work/nonton-yuk) in my portfolio, rebuilt from this app's code. You can use it there without installing anything.*
 
-**Batasan implementasi:** Hive CE/offline caching dan pilihan tema Dark/Light belum diimplementasikan. NontonYuk berfokus pada discovery serial dan pencatatan watchlist, bukan pemutaran video.
+## What it does
 
-## Teknologi
+- Shows a catalogue of TV series from [TVmaze](https://www.tvmaze.com/), with search, genre filter, details and episodes
+- Signs you in with email and password
+- Keeps a private watchlist with a status and a note, updated in real time
 
-- Flutter dan Dart
-- GetX dengan pola MVVM
-- Dio dan TVMaze API
-- Firebase Authentication
-- Cloud Firestore
-- Firebase Emulator Suite dan `@firebase/rules-unit-testing` untuk pengujian security rules
+## Worth a look
 
-## Persyaratan
+- **A late answer cannot replace a newer one.** Search waits 400 milliseconds, cancels the request before it, and numbers each request.
+- **Your list is protected in the database, not only in the app.** Another account cannot read, change or delete it. See [`firestore.rules`](firestore.rules).
 
-Siapkan Flutter SDK, Android SDK, Java/JDK yang kompatibel dengan Android Gradle Plugin, Git, Python 3, dan Firebase CLI. Node.js/npm diperlukan untuk menjalankan pengujian Firestore.
+## Tests
 
-Package Android: `com.hekall.nontonyuk_app`  
-Firebase project yang dikonfigurasi: `nontonyuk-b2d51`
+| Check | Result on 6 December 2026 |
+| --- | --- |
+| `flutter analyze` | No issues |
+| `flutter test` | 12 of 12 passed |
+| Firestore security rules in the emulator | 9 of 9 passed |
+| Android release build | Built |
 
-## Menjalankan aplikasi
+I ran these on my own computer. The full list is in [`docs/testing/RESULTS.md`](docs/testing/RESULTS.md).
 
-1. Clone repository dan masuk ke folder proyek.
-2. Pastikan Firebase Authentication **Email/Password** aktif dan database Cloud Firestore tersedia pada project yang dikonfigurasi.
-3. Install dependency dan jalankan pemeriksaan:
+## Built with
 
-```powershell
+Flutter, Dart, GetX (MVVM), Dio, Firebase Authentication and Cloud Firestore.
+
+## Run it
+
+```bash
 flutter pub get
-python tools\verify_app.py
-flutter analyze
-flutter test
 flutter run
 ```
 
-Konfigurasi Android Firebase dan `lib/firebase_options.dart` yang digunakan proyek sudah disertakan. Jangan menggantinya dengan placeholder. Jika memakai Firebase project sendiri, jalankan FlutterFire CLI untuk menghasilkan konfigurasi milik project tersebut dan perbarui konfigurasi Android terkait.
+Setup, Firebase, the APK build and the folder structure are explained in Indonesian in [`README.id.md`](README.id.md).
 
-## Firestore security rules
+## Not built yet
 
-Rules di `firestore.rules` membatasi akses ke dokumen `users/{uid}/watchlist/{showDocId}` milik pengguna yang sedang login. Rules juga memvalidasi skema, tipe/nilai field, ID dokumen, serta timestamp server.
+Offline use and a light theme. Both were planned.
 
-Untuk memilih project Firebase yang sudah dikonfigurasi dan deploy rules (memerlukan akses ke project):
+---
 
-```powershell
-firebase login
-firebase use nontonyuk
-firebase deploy --only firestore:rules
-```
-
-Jangan pernah commit service-account private key, password, atau signing keystore.
-
-## Menjalankan pengujian security rules
-
-Pengujian berjalan terhadap Firestore Emulator dengan project demo, bukan database produksi:
-
-```powershell
-npm ci --prefix firestore-tests
-firebase emulators:exec --only firestore --project demo-nontonyuk "npm test --prefix firestore-tests"
-```
-
-Suite ini menguji akses owner/guest, isolasi antar-akun, operasi CRUD, validasi skema dan nilai, kecocokan ID dokumen, serta integritas timestamp. Lihat [laporan hasil pengujian](docs/testing/RESULTS.md) dan [rencana pengujian](docs/testing/test-plan.md).
-
-## Build APK Android
-
-Script berikut menjalankan pemeriksaan proyek, test Flutter, dan build APK split per ABI:
-
-```powershell
-.\release.ps1
-```
-
-Hasil build berada di `build/app/outputs/flutter-apk/`. APK ARM64 umumnya digunakan untuk sebagian besar perangkat Android modern. Opsi `-DeployFirestoreRules` menjalankan deploy rules; opsi `-InstallOnDevice` memasang APK ARM64 melalui ADB ke perangkat yang terhubung.
-
-Build yang tersedia ditujukan untuk instalasi/demo kelas. Untuk distribusi publik, konfigurasi signing release yang dikelola dengan aman sebelum menerbitkan aplikasi.
-
-## Struktur proyek
-
-- `lib/app/core/`: binding, error, networking, tema, utilitas, dan widget bersama.
-- `lib/app/data/`: model, data source TVMaze/Firestore, repository, dan layanan autentikasi.
-- `lib/app/modules/`: shell, autentikasi, Home, Detail, dan Watchlist.
-- `lib/app/routes/`: definisi route dan authentication middleware.
-- `docs/`: wireframe, arsitektur, perencanaan, dan dokumentasi pengujian.
-- `firestore-tests/`: pengujian Firestore security rules.
-- `tools/`: pemeriksaan kelengkapan source.
-
-## Atribusi
-
-Metadata serial dan gambar diperoleh dari [TVMaze](https://www.tvmaze.com/). Aplikasi menyediakan atribusi ke TVMaze. Periksa ketentuan API dan atribusi TVMaze sebelum distribusi lebih lanjut.
+Final project of a Flutter bootcamp. Series data and images come from TVmaze.
